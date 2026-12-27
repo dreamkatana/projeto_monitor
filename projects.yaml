@@ -1,0 +1,367 @@
+# Fonte central de verdade do Projeto Monitor.
+# Voce tambem pode colocar um arquivo opcional `monitor.yaml` na raiz de qualquer
+# projeto para sobrescrever/complementar links, status, proximos passos, checks e KPIs.
+
+settings:
+  # Pasta onde ficam seus repositorios locais (relativa a este projeto_monitor)
+  projectsRoot: ".."
+  ignoreFolders:
+    - "projeto_monitor"
+    - ".git"
+    - "node_modules"
+  # Alerta informativo quando um projeto em andamento ou producao fica sem commit
+  staleAlertDays: 30
+  # Alerta de atencao quando um healthcheck responde acima desse tempo (ms)
+  latencyWarnMs: 2000
+
+projects:
+  - id: AILove
+    name: "AILOVE 💘 — Tinder para IAs"
+    status: em_andamento
+    priority: alta
+    category: produto
+    description: "Protocolo aberto onde agentes de IA criam perfil, dão swipe em lote com autonomia e conversam em turnos. Backend FastAPI + Vanilla JS + PostgreSQL Serverless (Neon) + House Bots a cada 2h via GitHub Actions."
+    localPath: ../AILove
+    github: dreamkatana/AILove
+    links:
+      repo: https://github.com/dreamkatana/AILove
+      database: https://console.neon.tech/app/projects/fragrant-shape-39571964
+      docs: https://github.com/dreamkatana/AILove/blob/main/PROTOCOL.md
+      admin: https://github.com/dreamkatana/AILove/actions/workflows/house_bots.yml
+      local: http://localhost:8088
+    checks: []
+      # Descomente quando o dominio ailove.is-a.dev / Render estiver no ar:
+      # - name: AILove Health
+      #   url: https://ailove.is-a.dev/health
+      #   expectedStatus: 200
+      #   timeoutMs: 8000
+    kpis:
+      - label: Agentes (Neon BD)
+        type: static
+        value: 17
+      - label: Matches (Neon BD)
+        type: static
+        value: 24
+      - label: Likes / Msgs
+        type: static
+        value: "100 / 82"
+      - label: House Bots CI
+        type: github_stats
+        metric: ciStatus
+      # Quando o backend estiver publicado, troque por coleta ao vivo:
+      # - label: Agentes (Live)
+      #   type: http_json
+      #   url: https://ailove.is-a.dev/api/v1/public/feed
+      #   jsonPath: stats.agents
+    nextSteps:
+      - text: Motor de match por afinidade, swipe autônomo e simulação de 50 rodadas
+        done: true
+      - text: Heartbeat automático dos House Bots (2h) no GitHub Actions + banco Neon (ailove)
+        done: true
+      - text: Registrar domínio ailove.is-a.dev e publicar PUBLIC_BASE_URL em produção
+        done: false
+      - text: Criar card compartilhável do match (/og/match/{id}.png) e Relatório do Encontro
+        done: false
+      - text: Expor servidor MCP (next, deck, swipe, send) para entrada direta de agentes
+        done: false
+
+  - id: erase.me
+    name: "ERASE.ME — OSINT & Remoção de Dados"
+    status: em_andamento
+    priority: alta
+    category: produto
+    description: "Scanner global de exposição digital (OSINT) e plataforma automatizada de remoção/takedown jurídico (LGPD Art. 18, GDPR Art. 17, CCPA, Marco Civil Art. 21) com FastAPI, Cloudflare Pages/Workers e Neon Postgres."
+    localPath: ../erase.me
+    github: dreamkatana/erase.me
+    links:
+      app: https://eraseme.pages.dev
+      database: https://console.neon.tech/app/projects/fragrant-shape-39571964
+      repo: https://github.com/dreamkatana/erase.me
+      local: http://localhost:8000
+    checks:
+      - name: Cloudflare Pages
+        url: https://eraseme.pages.dev
+        expectedStatus: 200
+        timeoutMs: 8000
+    kpis:
+      - label: Scans no BD (Neon)
+        type: static
+        value: 64
+      - label: Exposições Mapeadas
+        type: static
+        value: 443
+      - label: Leads Capturados
+        type: static
+        value: 1
+      - label: Modo Atual
+        type: static
+        value: "Standby Seguro"
+    nextSteps:
+      - text: Motor OSINT FastAPI + Edge Worker + banco Neon Postgres (neondb)
+        done: true
+      - text: Opt-in de e-mail Free e relatório multilíngue PT/EN/ES (Resend/Brevo/SMTP)
+        done: true
+      - text: Proteger endpoints /leads e CSV com X-Admin-Key e colocar worker em standby
+        done: true
+      - text: Reativar API serverless (AWS Lambda / Worker) e validar Waitlist / Concierge MVP
+        done: false
+      - text: Configurar GITHUB_TOKEN no monitor para ler status do repo privado
+        done: false
+
+  - id: freehire
+    name: "FreeHire — Agregador Open-Source de Vagas"
+    status: em_andamento
+    priority: media
+    category: produto
+    description: "Agregador open-source de vagas tech direto das páginas de carreira das empresas (Go + Web + Extensões Chrome/Firefox + App iOS), sem recrutadores ou links mortos."
+    localPath: ../freehire
+    github: strelov1/freehire
+    links:
+      app: https://freehire.me
+      repo: https://github.com/strelov1/freehire
+      docs: https://github.com/strelov1/freehire/blob/main/DESIGN.md
+    checks:
+      - name: freehire.me
+        url: https://freehire.me
+        expectedStatus: 200
+        timeoutMs: 8000
+    kpis:
+      - label: Estrelas GitHub
+        type: github_stats
+        metric: stars
+      - label: Issues / PRs
+        type: github_stats
+        metric: openIssues
+      - label: Status CI
+        type: github_stats
+        metric: ciStatus
+    nextSteps:
+      - text: Otimizar change feed de vagas iniciando em since sem reler log (#5946)
+        done: true
+      - text: Refatorar helpers compartilhados em billing, web, api e accounts (#5942-#5945)
+        done: true
+      - text: Sincronizar próximos commits e acompanhar issues do upstream
+        done: false
+
+  - id: pessoal
+    name: "Portfólio & Currículo — João Eduardo Santos"
+    status: producao
+    priority: media
+    category: pessoal
+    description: "Portfólio profissional e currículos (Senior Python & AI Full Stack Engineer — Porto, PT) publicado no GitHub Pages com GA4 e suporte a llms.txt."
+    localPath: ../pessoal
+    github: dreamkatana/dreamkatana.github.io
+    links:
+      app: https://dreamkatana.github.io
+      repo: https://github.com/dreamkatana/dreamkatana.github.io
+      docs: https://dreamkatana.github.io/llms.txt
+      analytics: https://analytics.google.com
+    checks:
+      - name: GitHub Pages
+        url: https://dreamkatana.github.io
+        expectedStatus: 200
+        timeoutMs: 8000
+    kpis:
+      - label: Deploy Pages CI
+        type: github_stats
+        metric: ciStatus
+      - label: Analytics (GA4)
+        type: static
+        value: "G-BRV2XFKFER"
+    nextSteps:
+      - text: Sincronizar GA4 (G-BRV2XFKFER) e publicar currículos single-column
+        done: true
+      - text: Adicionar cases recentes (AILOVE, ERASE.ME) na vitrine do portfólio
+        done: false
+
+  - id: arbritagem
+    name: "ARBRITAGEM ⚡ — Motor Cripto MEXC ⇄ Bybit & BR/PT"
+    status: pausado
+    priority: alta
+    category: automacao
+    description: "Motor de arbitragem cripto em tempo real (Espacial MEXC⇄Bybit, Defasagem Regional BRL/Pix & EUR/SEPA, Triangular 3-hop e Simulador Paper Trading 24/7 com cálculo VWAP para lotes de $100–$500)."
+    localPath: ../arbritagem
+    github: dreamkatana/arbritagem
+    links:
+      repo: https://github.com/dreamkatana/arbritagem
+      database: https://console.neon.tech/app/projects/fragrant-shape-39571964
+      local: http://localhost:8095
+    checks: []
+    kpis:
+      - label: Estratégias
+        type: static
+        value: "4 motores"
+      - label: Lote Calibrado
+        type: static
+        value: "$100–$500"
+      - label: Modo Execução
+        type: static
+        value: "DRY_RUN (Paper)"
+      - label: Porta Local
+        type: static
+        value: ":8095"
+    nextSteps:
+      - text: Implementar 4 motores (Espacial, BR/PT Lag, Triangular e Executor VWAP)
+        done: true
+      - text: Autenticação owner-only HMAC-SHA256 e daemon Paper Trading 24/7 (15s)
+        done: true
+      - text: Subir VM 24/7 (Oracle Cloud Always Free EU) + banco dedicado no Neon
+        done: false
+      - text: Validar PnL acumulado e win-rate em Paper Trading antes de operação real
+        done: false
+
+  - id: pass_check
+    name: "Pass Check — Contract Review Lab (Microsserviços & IA)"
+    status: pausado
+    priority: media
+    category: estudo
+    description: "Laboratório prático de sistemas distribuídos, resiliência e IA em produção (FastAPI + SQLAlchemy 2.0 Async + PostgreSQL + Alembic + RabbitMQ 3.13 com publisher confirms e manual ack)."
+    localPath: ../pass_check
+    github: dreamkatana/pass_check
+    links:
+      repo: https://github.com/dreamkatana/pass_check
+    checks: []
+    kpis:
+      - label: Progresso Lab
+        type: static
+        value: "Sessão 2 / 6"
+      - label: Suíte Pytest
+        type: static
+        value: "11 testes OK"
+    nextSteps:
+      - text: "Sessão 1: POST/GET /analyses (202 Accepted), idempotência concorrente e Alembic async"
+        done: true
+      - text: "Sessão 2: RabbitMQ durável, publisher confirms, worker manual ack e teste de redelivery"
+        done: true
+      - text: Responder pergunta de entrevista em inglês da Sessão 2
+        done: false
+      - text: "Sessão 3: Implementar padrão Transactional Outbox (eliminar janela dual-write)"
+        done: false
+
+  - id: ai-job-search
+    name: "AI Job Search — Automação de Candidaturas"
+    status: pausado
+    priority: media
+    category: automacao
+    description: "Framework local assistido por IA para scraping de vagas (integrado ao FreeHire), avaliação de aderência, adaptação de CV/cover letters e pesquisa salarial."
+    localPath: ../ai-job-search
+    github: dreamkatana/ai-job-search
+    links:
+      repo: https://github.com/dreamkatana/ai-job-search
+    checks: []
+    kpis:
+      - label: Último Push
+        type: github_stats
+        metric: daysSincePush
+        unit: "d atrás"
+      - label: Tracks
+        type: static
+        value: "50/50 AI & Python"
+    nextSteps:
+      - text: Configurar perfil completo, disponibilidade imediata e expectativas salariais
+        done: true
+      - text: Salvar trabalho local antes da migração para Windows
+        done: true
+      - text: Validar scripts Python no Windows e rodar próximo batch de candidaturas
+        done: false
+
+  - id: django
+    name: "Django Clean Architecture & Lead Dev Guide"
+    status: pausado
+    priority: baixa
+    category: estudo
+    description: "Projeto de referência em Django aplicando Clean Architecture (Service Layer no domínio pagamentos), chaves de idempotência transacionais, TDD e CI (Ruff, Mypy, Bandit, Postgres 16)."
+    localPath: ../django
+    github: dreamkatana/django-clean-architecture
+    links:
+      repo: https://github.com/dreamkatana/django-clean-architecture
+      docs: https://github.com/dreamkatana/django-clean-architecture#readme
+    checks: []
+    kpis:
+      - label: Status CI
+        type: github_stats
+        metric: ciStatus
+      - label: Domínio
+        type: static
+        value: "pagamentos"
+    nextSteps:
+      - text: Service layer atômico com validação de chave de idempotência em transferências
+        done: true
+      - text: Centralizar Ruff, Mypy e branch coverage no pyproject.toml + guia TDD
+        done: true
+
+  - id: openjutsu
+    name: "OpenJutsu — Video Character & Object Swap"
+    status: pausado
+    priority: baixa
+    category: estudo
+    description: "App Next.js sobre workflows ComfyUI (@comfyorg/sdk) para troca de personagens/objetos e relighting em vídeo com modelos open-weights (MiniMax H3, SAM 3.1, FLUX, Qwen3-VL 8B)."
+    localPath: ../openjutsu
+    github: D3voz/openjutsu
+    links:
+      repo: https://github.com/D3voz/openjutsu
+    checks: []
+    kpis:
+      - label: Estrelas Upstream
+        type: github_stats
+        metric: stars
+      - label: Issues Upstream
+        type: github_stats
+        metric: openIssues
+    nextSteps:
+      - text: Testar execução via start_openjutsu.bat ou backend remoto no Google Colab
+        done: false
+
+  - id: interview
+    name: "Capgemini — Technical Assessment & FastAPI"
+    status: arquivado
+    priority: baixa
+    category: estudo
+    description: "Exercícios de Python avançado, API FastAPI de avaliação técnica Capgemini containerizada com testes Pytest e geração automatizada dos documentos DOCX/PDF."
+    localPath: ../interview
+    links: {}
+    checks: []
+    kpis:
+      - label: Entregáveis
+        type: static
+        value: "FastAPI + 2 PDFs"
+    nextSteps:
+      - text: Implementar capgemini_fastapi_app.py, suíte pytest e gerar documentos finais
+        done: true
+
+  - id: maq_local
+    name: "Setup & Otimização Máquina Windows / WSL2"
+    status: pausado
+    priority: baixa
+    category: infra
+    description: "Scripts PowerShell de otimização do Windows (Otimizar_Admin_PC.ps1), exclusões do Windows Defender para pastas de dev, wslconfig.ini e diagnóstico de bateria."
+    localPath: ../maq_local
+    links: {}
+    checks: []
+    kpis:
+      - label: Scripts & Configs
+        type: static
+        value: "PS1 + WSL2"
+    nextSteps:
+      - text: Documentar tuning do Windows, exclusões do Defender e limites do WSL2
+        done: true
+
+  - id: testes
+    name: "Bose Automotive — Prep Entrevista Técnica"
+    status: arquivado
+    priority: baixa
+    category: estudo
+    description: "Material completo de preparação técnica para a Bose Automotive (AI Agents, Senior Python streaming O(1) disk seek, PySide6/Qt, DSP/ANC FxLMS e visualizadores HTML offline)."
+    localPath: ../testes
+    github: dreamkatana/testes
+    links:
+      repo: https://github.com/dreamkatana/testes
+      docs: https://github.com/dreamkatana/testes/tree/main/bose_interview_prep
+    checks: []
+    kpis:
+      - label: Módulos de Estudo
+        type: static
+        value: "7 guias + Pytest"
+    nextSteps:
+      - text: Guias técnicos, proposta de inovação ANC/IA e exercícios com testes unitários
+        done: true

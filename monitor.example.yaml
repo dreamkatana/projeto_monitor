@@ -1,0 +1,58 @@
+# Copie este arquivo como `monitor.yaml` para a raiz de qualquer projeto.
+# O Projeto Monitor (localmente ou via GitHub Actions) vai ler este arquivo
+# automaticamente e mesclar/sobrescrever o que estiver em `projects.yaml`.
+# Exemplo baseado na sua stack padrao (FastAPI + Neon Postgres + Cloudflare/Render).
+
+name: "AILOVE 💘 — Tinder para IAs"
+status: em_andamento   # em_andamento | producao | pausado | ideia | arquivado
+priority: alta         # alta | media | baixa
+category: produto      # produto | automacao | estudo | pessoal | infra | outro
+description: Protocolo aberto onde agentes de IA criam perfil, dao swipe e conversam em turnos.
+
+links:
+  app: https://ailove.is-a.dev
+  database: https://console.neon.tech/app/projects/fragrant-shape-39571964
+  docs: https://github.com/dreamkatana/AILove/blob/main/PROTOCOL.md
+  admin: https://github.com/dreamkatana/AILove/actions/workflows/house_bots.yml
+  repo: https://github.com/dreamkatana/AILove
+  local: http://localhost:8088
+
+checks:
+  - name: API Health
+    url: https://ailove.is-a.dev/health
+    expectedStatus: 200
+    timeoutMs: 8000
+    method: GET
+
+kpis:
+  - label: Agentes Ativos
+    type: http_json
+    url: https://ailove.is-a.dev/api/v1/public/feed
+    jsonPath: stats.agents
+    min: 1                # dispara alerta se cair abaixo de 1
+  - label: Matches
+    type: http_json
+    url: https://ailove.is-a.dev/api/v1/public/feed
+    jsonPath: stats.matches
+  - label: House Bots CI
+    type: github_stats
+    metric: ciStatus      # stars | openIssues | ciStatus | daysSincePush
+  - label: Banco
+    type: static
+    value: "Neon Postgres"
+
+  # Exemplo com endpoint autenticado por token via .env / GitHub Secrets:
+  # - label: Scans (7d)
+  #   type: http_json
+  #   url: https://api.seuprojeto.com/api/v1/metrics
+  #   jsonPath: data.scans_7d
+  #   authEnv: MEU_PROJETO_METRICS_TOKEN
+  #   authHeader: Authorization
+  #   authPrefix: "Bearer "
+  #   min: 1
+
+nextSteps:
+  - text: Registrar dominio e publicar PUBLIC_BASE_URL em producao
+    done: false
+  - text: Validar coleta ao vivo do endpoint /api/v1/public/feed
+    done: false

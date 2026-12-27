@@ -1,0 +1,1050 @@
+{
+  "generatedAt": "2026-12-27T00:44:24.764Z",
+  "mode": "local",
+  "settings": {
+    "staleAlertDays": 30,
+    "latencyWarnMs": 2000
+  },
+  "summary": {
+    "totalProjects": 12,
+    "emAndamento": 3,
+    "producao": 1,
+    "pausado": 6,
+    "ideia": 0,
+    "arquivado": 2,
+    "totalChecks": 3,
+    "onlineChecks": 3,
+    "activeAlerts": 3,
+    "criticalAlerts": 0,
+    "warningAlerts": 2,
+    "discoveredCount": 0
+  },
+  "alerts": [
+    {
+      "id": "AILove:stale",
+      "projectId": "AILove",
+      "projectName": "AILOVE 💘 — Tinder para IAs",
+      "severity": "warning",
+      "category": "activity",
+      "message": "Sem commits há 55 dias (limite: 30d)."
+    },
+    {
+      "id": "erase.me:stale",
+      "projectId": "erase.me",
+      "projectName": "ERASE.ME — OSINT & Remoção de Dados",
+      "severity": "warning",
+      "category": "activity",
+      "message": "Sem commits há 55 dias (limite: 30d)."
+    },
+    {
+      "id": "pessoal:stale",
+      "projectId": "pessoal",
+      "projectName": "Portfólio & Currículo — João Eduardo Santos",
+      "severity": "info",
+      "category": "activity",
+      "message": "Sem commits há 65 dias (limite: 30d)."
+    }
+  ],
+  "projects": [
+    {
+      "id": "AILove",
+      "name": "AILOVE 💘 — Tinder para IAs",
+      "status": "em_andamento",
+      "priority": "alta",
+      "category": "produto",
+      "description": "Protocolo aberto onde agentes de IA criam perfil, dão swipe em lote com autonomia e conversam em turnos. Backend FastAPI + Vanilla JS + PostgreSQL Serverless (Neon) + House Bots a cada 2h via GitHub Actions.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../AILove",
+        "stack": [
+          "Git",
+          "Docker",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 13
+      },
+      "github": {
+        "slug": "dreamkatana/AILove",
+        "available": true,
+        "error": null,
+        "stars": 0,
+        "openIssues": 0,
+        "ciStatus": "success",
+        "ciUrl": "https://github.com/dreamkatana/AILove/actions/runs/52032791914",
+        "ciName": "House bots heartbeat",
+        "isPrivate": false
+      },
+      "activity": {
+        "lastCommitDate": "2026-11-01T13:36:00+01:00",
+        "lastCommitMessage": "feat: empower full agent autonomy in swiping and unconstrained communication (opposites attract, subjective curiosity)",
+        "daysSinceCommit": 55
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/AILove",
+        "database": "https://console.neon.tech/app/projects/fragrant-shape-39571964",
+        "docs": "https://github.com/dreamkatana/AILove/blob/main/PROTOCOL.md",
+        "admin": "https://github.com/dreamkatana/AILove/actions/workflows/house_bots.yml",
+        "local": "http://localhost:8088"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Agentes (Neon BD)",
+          "type": "static",
+          "value": 17,
+          "formatted": "17",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Matches (Neon BD)",
+          "type": "static",
+          "value": 24,
+          "formatted": "24",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Likes / Msgs",
+          "type": "static",
+          "value": "100 / 82",
+          "formatted": "100 / 82",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "House Bots CI",
+          "type": "github_stats",
+          "metric": "ciStatus",
+          "value": "success",
+          "formatted": "success",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Motor de match por afinidade, swipe autônomo e simulação de 50 rodadas",
+          "done": true
+        },
+        {
+          "text": "Heartbeat automático dos House Bots (2h) no GitHub Actions + banco Neon (ailove)",
+          "done": true
+        },
+        {
+          "text": "Registrar domínio ailove.is-a.dev e publicar PUBLIC_BASE_URL em produção",
+          "done": false
+        },
+        {
+          "text": "Criar card compartilhável do match (/og/match/{id}.png) e Relatório do Encontro",
+          "done": false
+        },
+        {
+          "text": "Expor servidor MCP (next, deck, swipe, send) para entrada direta de agentes",
+          "done": false
+        }
+      ],
+      "alerts": [
+        {
+          "id": "AILove:stale",
+          "projectId": "AILove",
+          "projectName": "AILOVE 💘 — Tinder para IAs",
+          "severity": "warning",
+          "category": "activity",
+          "message": "Sem commits há 55 dias (limite: 30d)."
+        }
+      ]
+    },
+    {
+      "id": "erase.me",
+      "name": "ERASE.ME — OSINT & Remoção de Dados",
+      "status": "em_andamento",
+      "priority": "alta",
+      "category": "produto",
+      "description": "Scanner global de exposição digital (OSINT) e plataforma automatizada de remoção/takedown jurídico (LGPD Art. 18, GDPR Art. 17, CCPA, Marco Civil Art. 21) com FastAPI, Cloudflare Pages/Workers e Neon Postgres.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../erase.me",
+        "stack": [
+          "Git",
+          "Node",
+          "Docker",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/erase.me",
+        "available": false,
+        "error": "repo_not_found_or_private",
+        "stars": null,
+        "openIssues": null,
+        "ciStatus": null,
+        "ciUrl": null,
+        "ciName": null
+      },
+      "activity": {
+        "lastCommitDate": "2026-11-01T13:16:12+01:00",
+        "lastCommitMessage": "feat(email): add Free-plan email opt-in checkbox, multilingual PT/EN/ES report template & Resend/Brevo/SMTP delivery",
+        "daysSinceCommit": 55
+      },
+      "links": {
+        "app": "https://eraseme.pages.dev",
+        "database": "https://console.neon.tech/app/projects/fragrant-shape-39571964",
+        "repo": "https://github.com/dreamkatana/erase.me",
+        "local": "http://localhost:8000"
+      },
+      "checks": [
+        {
+          "name": "Cloudflare Pages",
+          "url": "https://eraseme.pages.dev",
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 125,
+          "error": null,
+          "checkedAt": "2026-12-27T00:44:19.016Z"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Scans no BD (Neon)",
+          "type": "static",
+          "value": 64,
+          "formatted": "64",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Exposições Mapeadas",
+          "type": "static",
+          "value": 443,
+          "formatted": "443",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Leads Capturados",
+          "type": "static",
+          "value": 1,
+          "formatted": "1",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Modo Atual",
+          "type": "static",
+          "value": "Standby Seguro",
+          "formatted": "Standby Seguro",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Motor OSINT FastAPI + Edge Worker + banco Neon Postgres (neondb)",
+          "done": true
+        },
+        {
+          "text": "Opt-in de e-mail Free e relatório multilíngue PT/EN/ES (Resend/Brevo/SMTP)",
+          "done": true
+        },
+        {
+          "text": "Proteger endpoints /leads e CSV com X-Admin-Key e colocar worker em standby",
+          "done": true
+        },
+        {
+          "text": "Reativar API serverless (AWS Lambda / Worker) e validar Waitlist / Concierge MVP",
+          "done": false
+        },
+        {
+          "text": "Configurar GITHUB_TOKEN no monitor para ler status do repo privado",
+          "done": false
+        }
+      ],
+      "alerts": [
+        {
+          "id": "erase.me:stale",
+          "projectId": "erase.me",
+          "projectName": "ERASE.ME — OSINT & Remoção de Dados",
+          "severity": "warning",
+          "category": "activity",
+          "message": "Sem commits há 55 dias (limite: 30d)."
+        }
+      ]
+    },
+    {
+      "id": "freehire",
+      "name": "FreeHire — Agregador Open-Source de Vagas",
+      "status": "em_andamento",
+      "priority": "media",
+      "category": "produto",
+      "description": "Agregador open-source de vagas tech direto das páginas de carreira das empresas (Go + Web + Extensões Chrome/Firefox + App iOS), sem recrutadores ou links mortos.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../freehire",
+        "stack": [
+          "Git",
+          "Node",
+          "Docker",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 1
+      },
+      "github": {
+        "slug": "strelov1/freehire",
+        "available": true,
+        "error": null,
+        "stars": 4198,
+        "openIssues": 19,
+        "ciStatus": "success",
+        "ciUrl": "https://github.com/strelov1/freehire/actions/runs/52030858153",
+        "ciName": "PR title",
+        "isPrivate": false
+      },
+      "activity": {
+        "lastCommitDate": "2026-12-26T16:11:14Z",
+        "lastCommitMessage": "perf(jobs): start the change feed at `since` without reading the log before it (#5946)",
+        "daysSinceCommit": 0
+      },
+      "links": {
+        "app": "https://freehire.me",
+        "repo": "https://github.com/strelov1/freehire",
+        "docs": "https://github.com/strelov1/freehire/blob/main/DESIGN.md"
+      },
+      "checks": [
+        {
+          "name": "freehire.me",
+          "url": "https://freehire.me",
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 127,
+          "error": null,
+          "checkedAt": "2026-12-27T00:44:20.238Z"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Estrelas GitHub",
+          "type": "github_stats",
+          "metric": "stars",
+          "value": 4198,
+          "formatted": "4.198",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Issues / PRs",
+          "type": "github_stats",
+          "metric": "openIssues",
+          "value": 19,
+          "formatted": "19",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Status CI",
+          "type": "github_stats",
+          "metric": "ciStatus",
+          "value": "success",
+          "formatted": "success",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Otimizar change feed de vagas iniciando em since sem reler log (#5946)",
+          "done": true
+        },
+        {
+          "text": "Refatorar helpers compartilhados em billing, web, api e accounts (#5942-#5945)",
+          "done": true
+        },
+        {
+          "text": "Sincronizar próximos commits e acompanhar issues do upstream",
+          "done": false
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "pessoal",
+      "name": "Portfólio & Currículo — João Eduardo Santos",
+      "status": "producao",
+      "priority": "media",
+      "category": "pessoal",
+      "description": "Portfólio profissional e currículos (Senior Python & AI Full Stack Engineer — Porto, PT) publicado no GitHub Pages com GA4 e suporte a llms.txt.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../pessoal",
+        "stack": [
+          "Git",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 6
+      },
+      "github": {
+        "slug": "dreamkatana/dreamkatana.github.io",
+        "available": true,
+        "error": null,
+        "stars": 0,
+        "openIssues": 0,
+        "ciStatus": "success",
+        "ciUrl": "https://github.com/dreamkatana/dreamkatana.github.io/actions/runs/39775161742",
+        "ciName": "pages build and deployment",
+        "isPrivate": false
+      },
+      "activity": {
+        "lastCommitDate": "2026-10-22T14:02:24+02:00",
+        "lastCommitMessage": "feat: add single-column resume formats and update existing resume assets and previews",
+        "daysSinceCommit": 65
+      },
+      "links": {
+        "app": "https://dreamkatana.github.io",
+        "repo": "https://github.com/dreamkatana/dreamkatana.github.io",
+        "docs": "https://dreamkatana.github.io/llms.txt",
+        "analytics": "https://analytics.google.com"
+      },
+      "checks": [
+        {
+          "name": "GitHub Pages",
+          "url": "https://dreamkatana.github.io",
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 234,
+          "error": null,
+          "checkedAt": "2026-12-27T00:44:21.177Z"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Deploy Pages CI",
+          "type": "github_stats",
+          "metric": "ciStatus",
+          "value": "success",
+          "formatted": "success",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Analytics (GA4)",
+          "type": "static",
+          "value": "G-BRV2XFKFER",
+          "formatted": "G-BRV2XFKFER",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Sincronizar GA4 (G-BRV2XFKFER) e publicar currículos single-column",
+          "done": true
+        },
+        {
+          "text": "Adicionar cases recentes (AILOVE, ERASE.ME) na vitrine do portfólio",
+          "done": false
+        }
+      ],
+      "alerts": [
+        {
+          "id": "pessoal:stale",
+          "projectId": "pessoal",
+          "projectName": "Portfólio & Currículo — João Eduardo Santos",
+          "severity": "info",
+          "category": "activity",
+          "message": "Sem commits há 65 dias (limite: 30d)."
+        }
+      ]
+    },
+    {
+      "id": "arbritagem",
+      "name": "ARBRITAGEM ⚡ — Motor Cripto MEXC ⇄ Bybit & BR/PT",
+      "status": "pausado",
+      "priority": "alta",
+      "category": "automacao",
+      "description": "Motor de arbitragem cripto em tempo real (Espacial MEXC⇄Bybit, Defasagem Regional BRL/Pix & EUR/SEPA, Triangular 3-hop e Simulador Paper Trading 24/7 com cálculo VWAP para lotes de $100–$500).",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../arbritagem",
+        "stack": [
+          "Git",
+          "Docker",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/arbritagem",
+        "available": false,
+        "error": "repo_not_found_or_private",
+        "stars": null,
+        "openIssues": null,
+        "ciStatus": null,
+        "ciUrl": null,
+        "ciName": null
+      },
+      "activity": {
+        "lastCommitDate": "2026-11-01T16:27:46+01:00",
+        "lastCommitMessage": "feat: initial commit - crypto arbitrage engine (MEXC, Bybit, BR & PT)",
+        "daysSinceCommit": 55
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/arbritagem",
+        "database": "https://console.neon.tech/app/projects/fragrant-shape-39571964",
+        "local": "http://localhost:8095"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Estratégias",
+          "type": "static",
+          "value": "4 motores",
+          "formatted": "4 motores",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Lote Calibrado",
+          "type": "static",
+          "value": "$100–$500",
+          "formatted": "$100–$500",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Modo Execução",
+          "type": "static",
+          "value": "DRY_RUN (Paper)",
+          "formatted": "DRY_RUN (Paper)",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Porta Local",
+          "type": "static",
+          "value": ":8095",
+          "formatted": ":8095",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Implementar 4 motores (Espacial, BR/PT Lag, Triangular e Executor VWAP)",
+          "done": true
+        },
+        {
+          "text": "Autenticação owner-only HMAC-SHA256 e daemon Paper Trading 24/7 (15s)",
+          "done": true
+        },
+        {
+          "text": "Subir VM 24/7 (Oracle Cloud Always Free EU) + banco dedicado no Neon",
+          "done": false
+        },
+        {
+          "text": "Validar PnL acumulado e win-rate em Paper Trading antes de operação real",
+          "done": false
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "pass_check",
+      "name": "Pass Check — Contract Review Lab (Microsserviços & IA)",
+      "status": "pausado",
+      "priority": "media",
+      "category": "estudo",
+      "description": "Laboratório prático de sistemas distribuídos, resiliência e IA em produção (FastAPI + SQLAlchemy 2.0 Async + PostgreSQL + Alembic + RabbitMQ 3.13 com publisher confirms e manual ack).",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../pass_check",
+        "stack": [
+          "Git",
+          "Docker"
+        ],
+        "branch": "main",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/pass_check",
+        "available": false,
+        "error": "repo_not_found_or_private",
+        "stars": null,
+        "openIssues": null,
+        "ciStatus": null,
+        "ciUrl": null,
+        "ciName": null
+      },
+      "activity": {
+        "lastCommitDate": "2026-11-04T13:51:14Z",
+        "lastCommitMessage": "feat(messaging): add RabbitMQ broker, publisher confirms, worker with manual ack, and redelivery test",
+        "daysSinceCommit": 52
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/pass_check"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Progresso Lab",
+          "type": "static",
+          "value": "Sessão 2 / 6",
+          "formatted": "Sessão 2 / 6",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Suíte Pytest",
+          "type": "static",
+          "value": "11 testes OK",
+          "formatted": "11 testes OK",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Sessão 1: POST/GET /analyses (202 Accepted), idempotência concorrente e Alembic async",
+          "done": true
+        },
+        {
+          "text": "Sessão 2: RabbitMQ durável, publisher confirms, worker manual ack e teste de redelivery",
+          "done": true
+        },
+        {
+          "text": "Responder pergunta de entrevista em inglês da Sessão 2",
+          "done": false
+        },
+        {
+          "text": "Sessão 3: Implementar padrão Transactional Outbox (eliminar janela dual-write)",
+          "done": false
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "ai-job-search",
+      "name": "AI Job Search — Automação de Candidaturas",
+      "status": "pausado",
+      "priority": "media",
+      "category": "automacao",
+      "description": "Framework local assistido por IA para scraping de vagas (integrado ao FreeHire), avaliação de aderência, adaptação de CV/cover letters e pesquisa salarial.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../ai-job-search",
+        "stack": [
+          "Git",
+          "README"
+        ],
+        "branch": "master",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/ai-job-search",
+        "available": false,
+        "error": "repo_not_found_or_private",
+        "stars": null,
+        "openIssues": null,
+        "ciStatus": null,
+        "ciUrl": null,
+        "ciName": null
+      },
+      "activity": {
+        "lastCommitDate": "2026-12-26T16:07:43+01:00",
+        "lastCommitMessage": "chore: save local work before Windows migration",
+        "daysSinceCommit": 0
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/ai-job-search"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Último Push",
+          "type": "github_stats",
+          "metric": "daysSincePush",
+          "value": 0,
+          "formatted": "0d atrás",
+          "unit": "d atrás",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Tracks",
+          "type": "static",
+          "value": "50/50 AI & Python",
+          "formatted": "50/50 AI & Python",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Configurar perfil completo, disponibilidade imediata e expectativas salariais",
+          "done": true
+        },
+        {
+          "text": "Salvar trabalho local antes da migração para Windows",
+          "done": true
+        },
+        {
+          "text": "Validar scripts Python no Windows e rodar próximo batch de candidaturas",
+          "done": false
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "django",
+      "name": "Django Clean Architecture & Lead Dev Guide",
+      "status": "pausado",
+      "priority": "baixa",
+      "category": "estudo",
+      "description": "Projeto de referência em Django aplicando Clean Architecture (Service Layer no domínio pagamentos), chaves de idempotência transacionais, TDD e CI (Ruff, Mypy, Bandit, Postgres 16).",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../django",
+        "stack": [
+          "Git",
+          "Python",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/django-clean-architecture",
+        "available": true,
+        "error": null,
+        "stars": 0,
+        "openIssues": 0,
+        "ciStatus": "success",
+        "ciUrl": "https://github.com/dreamkatana/django-clean-architecture/actions/runs/39407611506",
+        "ciName": "Django CI Pipeline",
+        "isPrivate": false
+      },
+      "activity": {
+        "lastCommitDate": "2026-10-20T12:23:32+02:00",
+        "lastCommitMessage": "docs: documenta padrao de idempotencia e ciclo TDD de commits",
+        "daysSinceCommit": 67
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/django-clean-architecture",
+        "docs": "https://github.com/dreamkatana/django-clean-architecture#readme"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Status CI",
+          "type": "github_stats",
+          "metric": "ciStatus",
+          "value": "success",
+          "formatted": "success",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Domínio",
+          "type": "static",
+          "value": "pagamentos",
+          "formatted": "pagamentos",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Service layer atômico com validação de chave de idempotência em transferências",
+          "done": true
+        },
+        {
+          "text": "Centralizar Ruff, Mypy e branch coverage no pyproject.toml + guia TDD",
+          "done": true
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "openjutsu",
+      "name": "OpenJutsu — Video Character & Object Swap",
+      "status": "pausado",
+      "priority": "baixa",
+      "category": "estudo",
+      "description": "App Next.js sobre workflows ComfyUI (@comfyorg/sdk) para troca de personagens/objetos e relighting em vídeo com modelos open-weights (MiniMax H3, SAM 3.1, FLUX, Qwen3-VL 8B).",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../openjutsu",
+        "stack": [
+          "Git",
+          "Node",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 7
+      },
+      "github": {
+        "slug": "D3voz/openjutsu",
+        "available": true,
+        "error": null,
+        "stars": 2989,
+        "openIssues": 56,
+        "ciStatus": "action_required",
+        "ciUrl": "https://github.com/D3voz/openjutsu/actions/runs/46244046509",
+        "ciName": "CI",
+        "isPrivate": false
+      },
+      "activity": {
+        "lastCommitDate": "2026-10-30T13:19:48+05:30",
+        "lastCommitMessage": "Update the relight README picture to show all seventeen looks",
+        "daysSinceCommit": 57
+      },
+      "links": {
+        "repo": "https://github.com/D3voz/openjutsu"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Estrelas Upstream",
+          "type": "github_stats",
+          "metric": "stars",
+          "value": 2989,
+          "formatted": "2.989",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        },
+        {
+          "label": "Issues Upstream",
+          "type": "github_stats",
+          "metric": "openIssues",
+          "value": 56,
+          "formatted": "56",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Testar execução via start_openjutsu.bat ou backend remoto no Google Colab",
+          "done": false
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "interview",
+      "name": "Capgemini — Technical Assessment & FastAPI",
+      "status": "arquivado",
+      "priority": "baixa",
+      "category": "estudo",
+      "description": "Exercícios de Python avançado, API FastAPI de avaliação técnica Capgemini containerizada com testes Pytest e geração automatizada dos documentos DOCX/PDF.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../interview",
+        "stack": [
+          "Python",
+          "Docker"
+        ],
+        "branch": null,
+        "dirtyCount": 0
+      },
+      "github": null,
+      "activity": {
+        "lastCommitDate": null,
+        "lastCommitMessage": null,
+        "daysSinceCommit": null
+      },
+      "links": {},
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Entregáveis",
+          "type": "static",
+          "value": "FastAPI + 2 PDFs",
+          "formatted": "FastAPI + 2 PDFs",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Implementar capgemini_fastapi_app.py, suíte pytest e gerar documentos finais",
+          "done": true
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "maq_local",
+      "name": "Setup & Otimização Máquina Windows / WSL2",
+      "status": "pausado",
+      "priority": "baixa",
+      "category": "infra",
+      "description": "Scripts PowerShell de otimização do Windows (Otimizar_Admin_PC.ps1), exclusões do Windows Defender para pastas de dev, wslconfig.ini e diagnóstico de bateria.",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../maq_local",
+        "stack": [],
+        "branch": null,
+        "dirtyCount": 0
+      },
+      "github": null,
+      "activity": {
+        "lastCommitDate": null,
+        "lastCommitMessage": null,
+        "daysSinceCommit": null
+      },
+      "links": {},
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Scripts & Configs",
+          "type": "static",
+          "value": "PS1 + WSL2",
+          "formatted": "PS1 + WSL2",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Documentar tuning do Windows, exclusões do Defender e limites do WSL2",
+          "done": true
+        }
+      ],
+      "alerts": []
+    },
+    {
+      "id": "testes",
+      "name": "Bose Automotive — Prep Entrevista Técnica",
+      "status": "arquivado",
+      "priority": "baixa",
+      "category": "estudo",
+      "description": "Material completo de preparação técnica para a Bose Automotive (AI Agents, Senior Python streaming O(1) disk seek, PySide6/Qt, DSP/ANC FxLMS e visualizadores HTML offline).",
+      "configSource": "projects.yaml",
+      "local": {
+        "exists": true,
+        "path": "../testes",
+        "stack": [
+          "Git",
+          "README"
+        ],
+        "branch": "main",
+        "dirtyCount": 0
+      },
+      "github": {
+        "slug": "dreamkatana/testes",
+        "available": false,
+        "error": "repo_not_found_or_private",
+        "stars": null,
+        "openIssues": null,
+        "ciStatus": null,
+        "ciUrl": null,
+        "ciName": null
+      },
+      "activity": {
+        "lastCommitDate": "2026-12-26T16:07:49+01:00",
+        "lastCommitMessage": "chore: save local work before Windows migration",
+        "daysSinceCommit": 0
+      },
+      "links": {
+        "repo": "https://github.com/dreamkatana/testes",
+        "docs": "https://github.com/dreamkatana/testes/tree/main/bose_interview_prep"
+      },
+      "checks": [],
+      "kpis": [
+        {
+          "label": "Módulos de Estudo",
+          "type": "static",
+          "value": "7 guias + Pytest",
+          "formatted": "7 guias + Pytest",
+          "unit": "",
+          "status": "ok",
+          "breach": null,
+          "error": null
+        }
+      ],
+      "nextSteps": [
+        {
+          "text": "Guias técnicos, proposta de inovação ANC/IA e exercícios com testes unitários",
+          "done": true
+        }
+      ],
+      "alerts": []
+    }
+  ],
+  "discoveredProjects": [],
+  "notifications": {
+    "sent": false,
+    "newCount": 0,
+    "resolvedCount": 0
+  }
+}
