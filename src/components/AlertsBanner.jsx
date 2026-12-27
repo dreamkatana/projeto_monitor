@@ -24,7 +24,7 @@ export default function AlertsBanner({ alerts, onSelectProject }) {
         ) : (
           <AlertTriangle className="h-4 w-4 text-amber-400" />
         )}
-        <span>{sorted.length} alerta(s) ativo(s)</span>
+        <span>{sorted.length} active alert(s)</span>
       </div>
       <div className="flex flex-col gap-1.5">
         {sorted.slice(0, 6).map((alert) => {
@@ -51,7 +51,7 @@ export default function AlertsBanner({ alerts, onSelectProject }) {
         })}
         {sorted.length > 6 && (
           <p className="px-3 pt-1 text-xs text-slate-500">
-            + {sorted.length - 6} alerta(s) adicional(is). Clique em um projeto para ver detalhes.
+            + {sorted.length - 6} more alert(s). Click a project to view details.
           </p>
         )}
       </div>

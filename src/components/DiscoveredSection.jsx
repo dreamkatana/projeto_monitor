@@ -7,10 +7,10 @@ export default function DiscoveredSection({ discovered, isLocalMode, onAdd }) {
     <section className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-5">
       <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
         <FolderPlus className="h-4 w-4 text-indigo-400" />
-        <span>Pastas descobertas em PROJETOS ({discovered.length})</span>
+        <span>Discovered local folders ({discovered.length})</span>
       </div>
       <p className="mt-1 text-xs text-slate-400">
-        Essas pastas existem localmente mas ainda não estão listadas no <code className="text-slate-300">projects.yaml</code>.
+        These folders exist locally but are not yet listed in <code className="text-slate-300">projects.yaml</code>.
       </p>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {discovered.map((item) => (
@@ -40,7 +40,7 @@ export default function DiscoveredSection({ discovered, isLocalMode, onAdd }) {
                 className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-500"
               >
                 <Plus className="h-3.5 w-3.5" />
-                Adicionar
+                Add
               </button>
             )}
           </div>

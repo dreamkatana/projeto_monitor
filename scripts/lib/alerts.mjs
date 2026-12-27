@@ -15,7 +15,7 @@ export function evaluateProjectAlerts(project, settings = {}) {
         projectName: project.name,
         severity: 'critical',
         category: 'uptime',
-        message: `Check "${check.name}" falhou (${check.error || 'offline'}).`,
+        message: `Check "${check.name}" failed (${check.error || 'offline'}).`,
       });
     } else if (typeof check.latencyMs === 'number' && check.latencyMs > latencyWarnMs) {
       alerts.push({
@@ -24,12 +24,12 @@ export function evaluateProjectAlerts(project, settings = {}) {
         projectName: project.name,
         severity: 'warning',
         category: 'performance',
-        message: `Check "${check.name}" lento (${check.latencyMs}ms > ${latencyWarnMs}ms).`,
+        message: `Check "${check.name}" slow (${check.latencyMs}ms > ${latencyWarnMs}ms).`,
       });
     }
   }
 
-  // 2. CI/CD falhando
+  // 2. Failing CI/CD
   const ciStatus = project.github?.ciStatus;
   if (ciStatus === 'failure' || ciStatus === 'timed_out') {
     alerts.push({
@@ -38,11 +38,11 @@ export function evaluateProjectAlerts(project, settings = {}) {
       projectName: project.name,
       severity: 'warning',
       category: 'ci',
-      message: `Último workflow do GitHub Actions terminou com "${ciStatus}".`,
+      message: `Latest GitHub Actions workflow finished with "${ciStatus}".`,
     });
   }
 
-  // 3. Projeto ativo parado ha muitos dias
+  // 3. Active project idle for too many days
   const isActive = project.status === 'em_andamento' || project.status === 'producao';
   if (isActive && typeof project.activity?.daysSinceCommit === 'number' && project.activity.daysSinceCommit >= staleAlertDays) {
     alerts.push({
@@ -51,11 +51,11 @@ export function evaluateProjectAlerts(project, settings = {}) {
       projectName: project.name,
       severity: project.status === 'em_andamento' ? 'warning' : 'info',
       category: 'activity',
-      message: `Sem commits há ${project.activity.daysSinceCommit} dias (limite: ${staleAlertDays}d).`,
+      message: `No commits for ${project.activity.daysSinceCommit} days (limit: ${staleAlertDays}d).`,
     });
   }
 
-  // 4. KPIs fora do limite ou com erro
+  // 4. KPIs out of bounds or failing
   for (const kpi of project.kpis || []) {
     if (kpi.breach) {
       alerts.push({
@@ -73,7 +73,7 @@ export function evaluateProjectAlerts(project, settings = {}) {
         projectName: project.name,
         severity: 'warning',
         category: 'kpi',
-        message: `Falha ao coletar KPI "${kpi.label}": ${kpi.error}.`,
+        message: `Failed to collect KPI "${kpi.label}": ${kpi.error}.`,
       });
     }
   }
@@ -96,17 +96,17 @@ async function writeAlertState(stateFile, state) {
 }
 
 function formatAlertSummaryText(newAlerts, resolvedAlerts) {
-  const lines = ['Projeto Monitor — Atualização de Alertas', ''];
+  const lines = ['Project Monitor — Alert Update', ''];
   if (newAlerts.length > 0) {
-    lines.push('NOVOS ALERTAS:');
+    lines.push('NEW ALERTS:');
     for (const a of newAlerts) {
-      const icon = a.severity === 'critical' ? '[CRÍTICO]' : a.severity === 'warning' ? '[AVISO]' : '[INFO]';
+      const icon = a.severity === 'critical' ? '[CRITICAL]' : a.severity === 'warning' ? '[WARNING]' : '[INFO]';
       lines.push(`${icon} ${a.projectName}: ${a.message}`);
     }
   }
   if (resolvedAlerts.length > 0) {
     if (lines.length > 2) lines.push('');
-    lines.push('RESOLVIDOS:');
+    lines.push('RESOLVED:');
     for (const r of resolvedAlerts) {
       lines.push(`[OK] ${r.projectName}: ${r.message}`);
     }
@@ -126,7 +126,7 @@ export async function dispatchNotifications(alerts, { stateFile, force = false }
   const nextActive = {};
 
   for (const a of alerts) {
-    // Alertas 'info' não geram spam de notificação push
+    // Info alerts do not trigger push notification spam
     if (a.severity !== 'info') {
       nextActive[a.id] = { projectName: a.projectName, severity: a.severity, message: a.message };
     }

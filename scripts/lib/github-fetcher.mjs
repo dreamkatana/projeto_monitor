@@ -71,7 +71,7 @@ export async function fetchGithubRepoData(slug, { fetchRemoteMonitor = false } =
     monitorOverride: null,
   };
 
-  // Busca ultimo workflow run do GitHub Actions
+  // Fetch latest GitHub Actions workflow run
   const runsRes = await fetchJson(`${GITHUB_API}/repos/${slug}/actions/runs?per_page=1`);
   if (runsRes.ok && Array.isArray(runsRes.data?.workflow_runs) && runsRes.data.workflow_runs.length > 0) {
     const run = runsRes.data.workflow_runs[0];
@@ -80,7 +80,7 @@ export async function fetchGithubRepoData(slug, { fetchRemoteMonitor = false } =
     result.ciName = run.name || null;
   }
 
-  // Busca ultimo commit (util em modo CI, onde nao ha repo local)
+  // Fetch latest commit (useful in CI mode where no local repo exists)
   if (fetchRemoteMonitor) {
     const commitsRes = await fetchJson(`${GITHUB_API}/repos/${slug}/commits?per_page=1`);
     if (commitsRes.ok && Array.isArray(commitsRes.data) && commitsRes.data.length > 0) {
@@ -91,7 +91,7 @@ export async function fetchGithubRepoData(slug, { fetchRemoteMonitor = false } =
       }
     }
 
-    // Tenta ler monitor.yaml remoto no branch padrao
+    // Try reading remote monitor.yaml from the default branch
     for (const filename of ['monitor.yaml', 'monitor.yml']) {
       const contentRes = await fetchJson(`${GITHUB_API}/repos/${slug}/contents/${filename}`);
       if (contentRes.ok && contentRes.data?.content) {

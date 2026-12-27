@@ -48,12 +48,12 @@ export default function ProjectDrawer({
         onClick={onClose}
       />
       <aside className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-slate-800 bg-slate-900 shadow-2xl">
-        {/* Topo */}
+        {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-800 p-5">
           <div>
             <h2 className="text-lg font-semibold text-white">{project.name}</h2>
             <p className="mt-1 text-xs text-slate-400">
-              Fonte: <span className="font-mono text-slate-300">{project.configSource}</span>
+              Source: <span className="font-mono text-slate-300">{project.configSource}</span>
               {project.local?.path && (
                 <>
                   {' · '}
@@ -71,9 +71,9 @@ export default function ProjectDrawer({
           </button>
         </div>
 
-        {/* Conteúdo */}
+        {/* Content */}
         <div className="flex-1 space-y-6 overflow-y-auto p-5 text-sm">
-          {/* Descrição & Status */}
+          {/* Description & Status */}
           <div>
             {project.description && (
               <p className="text-sm leading-relaxed text-slate-300">{project.description}</p>
@@ -103,11 +103,11 @@ export default function ProjectDrawer({
             </div>
           </div>
 
-          {/* Alertas */}
+          {/* Alerts */}
           {project.alerts?.length > 0 && (
             <div className="space-y-2">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Alertas
+                Alerts
               </h3>
               {project.alerts.map((a) => (
                 <div
@@ -125,10 +125,10 @@ export default function ProjectDrawer({
             </div>
           )}
 
-          {/* Git & Atividade */}
+          {/* Git & Activity */}
           <div className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Atividade & Repositório
+              Activity & Repository
             </h3>
             <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 text-xs space-y-1.5">
               <div className="flex items-center justify-between">
@@ -139,7 +139,7 @@ export default function ProjectDrawer({
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Último commit</span>
+                <span className="text-slate-400">Last commit</span>
                 <span className="text-slate-200">{formatDateTime(project.activity?.lastCommitDate)}</span>
               </div>
               {project.activity?.lastCommitMessage && (
@@ -170,7 +170,7 @@ export default function ProjectDrawer({
               Links
             </h3>
             {Object.keys(project.links || {}).length === 0 ? (
-              <p className="text-xs text-slate-500">Nenhum link configurado.</p>
+              <p className="text-xs text-slate-500">No links configured.</p>
             ) : (
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {Object.entries(project.links).map(([key, url]) => (
@@ -195,7 +195,7 @@ export default function ProjectDrawer({
               Healthchecks
             </h3>
             {(project.checks || []).length === 0 ? (
-              <p className="text-xs text-slate-500">Nenhum healthcheck configurado.</p>
+              <p className="text-xs text-slate-500">No healthchecks configured.</p>
             ) : (
               <div className="space-y-1.5">
                 {project.checks.map((c) => (
@@ -216,7 +216,7 @@ export default function ProjectDrawer({
                     </div>
                     <div className="shrink-0 text-right">
                       <div className={c.ok ? 'text-emerald-300' : 'text-rose-300'}>
-                        {c.ok ? `HTTP ${c.statusCode}` : c.error || 'Falha'}
+                        {c.ok ? `HTTP ${c.statusCode}` : c.error || 'Failed'}
                       </div>
                       {typeof c.latencyMs === 'number' && (
                         <div className="text-[11px] text-slate-500">{c.latencyMs}ms</div>
@@ -243,8 +243,8 @@ export default function ProjectDrawer({
                     <div className="text-[11px] text-slate-400">{kpi.label}</div>
                     <div className="mt-1 text-lg font-semibold text-white">{kpi.formatted}</div>
                     <div className="mt-0.5 text-[10px] text-slate-500">
-                      tipo: {kpi.type}
-                      {kpi.error ? ` · erro: ${kpi.error}` : ''}
+                      type: {kpi.type}
+                      {kpi.error ? ` · error: ${kpi.error}` : ''}
                       {kpi.breach ? ` · ${kpi.breach}` : ''}
                     </div>
                   </div>
@@ -253,13 +253,13 @@ export default function ProjectDrawer({
             </div>
           )}
 
-          {/* Próximos Passos */}
+          {/* Next Steps */}
           <div className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Próximos Passos
+              Next Steps
             </h3>
             {(project.nextSteps || []).length === 0 ? (
-              <p className="text-xs text-slate-500">Nenhum próximo passo listado.</p>
+              <p className="text-xs text-slate-500">No next steps listed.</p>
             ) : (
               <ul className="space-y-1.5">
                 {project.nextSteps.map((step, idx) => (
@@ -294,7 +294,7 @@ export default function ProjectDrawer({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Snippet monitor.yaml (para este repo)
+                monitor.yaml snippet (for this repo)
               </h3>
               <button
                 type="button"
@@ -302,7 +302,7 @@ export default function ProjectDrawer({
                 className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 transition hover:bg-slate-700"
               >
                 {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-                {copied ? 'Copiado' : 'Copiar'}
+                {copied ? 'Copied' : 'Copy'}
               </button>
             </div>
             <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-3 text-[11px] leading-relaxed text-slate-300">

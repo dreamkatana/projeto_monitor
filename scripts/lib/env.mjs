@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * Carrega variaveis de um arquivo .env simples sem sobrescrever process.env existente.
+ * Loads variables from a simple .env file without overriding existing process.env values.
  */
 export function loadEnvFile(envPath) {
   if (!fs.existsSync(envPath)) return;

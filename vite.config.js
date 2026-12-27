@@ -64,10 +64,10 @@ function localMonitorApiPlugin() {
             const config = await loadConfig(configPath);
             const project = (config.projects || []).find((p) => p.id === projectId);
             if (!project) {
-              return sendJson(res, 404, { error: `Projeto '${projectId}' não encontrado em projects.yaml` });
+              return sendJson(res, 404, { error: `Project '${projectId}' not found in projects.yaml` });
             }
             if (!Array.isArray(project.nextSteps) || index < 0 || index >= project.nextSteps.length) {
-              return sendJson(res, 400, { error: 'Índice de próximo passo inválido' });
+              return sendJson(res, 400, { error: 'Invalid next step index' });
             }
 
             const item = project.nextSteps[index];
@@ -79,7 +79,7 @@ function localMonitorApiPlugin() {
 
             await saveConfig(configPath, config);
 
-            // Atualiza também o snapshot em disco sem precisar refazer rede inteira
+            // Also update snapshot on disk without re-running network checks
             const snapshotPath = path.join(__dirname, 'public', 'data', 'snapshot.json');
             const rawSnap = await fs.readFile(snapshotPath, 'utf8');
             const snapshot = JSON.parse(rawSnap);
@@ -96,14 +96,14 @@ function localMonitorApiPlugin() {
             const { projectId, status } = await readJsonBody(req);
             const allowed = ['em_andamento', 'producao', 'pausado', 'ideia', 'arquivado'];
             if (!allowed.includes(status)) {
-              return sendJson(res, 400, { error: 'Status inválido' });
+              return sendJson(res, 400, { error: 'Invalid status' });
             }
             const { loadConfig, saveConfig } = await import('./scripts/lib/config.mjs');
             const configPath = path.join(__dirname, 'projects.yaml');
             const config = await loadConfig(configPath);
             const project = (config.projects || []).find((p) => p.id === projectId);
             if (!project) {
-              return sendJson(res, 404, { error: `Projeto '${projectId}' não encontrado` });
+              return sendJson(res, 404, { error: `Project '${projectId}' not found` });
             }
             project.status = status;
             await saveConfig(configPath, config);
@@ -116,14 +116,14 @@ function localMonitorApiPlugin() {
           if (req.method === 'POST' && urlPath === '/api/projects/add-discovered') {
             const { folderName, github, stack } = await readJsonBody(req);
             if (!folderName || typeof folderName !== 'string') {
-              return sendJson(res, 400, { error: 'folderName é obrigatório' });
+              return sendJson(res, 400, { error: 'folderName is required' });
             }
             const { loadConfig, saveConfig } = await import('./scripts/lib/config.mjs');
             const configPath = path.join(__dirname, 'projects.yaml');
             const config = await loadConfig(configPath);
             config.projects = config.projects || [];
             if (config.projects.some((p) => p.id === folderName)) {
-              return sendJson(res, 409, { error: 'Projeto já cadastrado' });
+              return sendJson(res, 409, { error: 'Project already registered' });
             }
 
             const entry = {
@@ -132,11 +132,11 @@ function localMonitorApiPlugin() {
               status: 'pausado',
               priority: 'baixa',
               category: 'outro',
-              description: `Adicionado automaticamente da pasta local${Array.isArray(stack) && stack.length ? ` (${stack.join(', ')})` : ''}.`,
+              description: `Automatically added from local folder${Array.isArray(stack) && stack.length ? ` (${stack.join(', ')})` : ''}.`,
               localPath: `../${folderName}`,
             };
             if (github) entry.github = github;
-            entry.nextSteps = [{ text: 'Definir objetivos, links e próximos passos', done: false }];
+            entry.nextSteps = [{ text: 'Define goals, links, and next steps', done: false }];
             config.projects.push(entry);
 
             await saveConfig(configPath, config);
@@ -146,10 +146,10 @@ function localMonitorApiPlugin() {
             return sendJson(res, 200, snapshot);
           }
 
-          return sendJson(res, 404, { error: 'Endpoint não encontrado' });
+          return sendJson(res, 404, { error: 'Endpoint not found' });
         } catch (err) {
           console.error('[local-monitor-api]', err);
-          return sendJson(res, 500, { error: err?.message || 'Erro interno no servidor local' });
+          return sendJson(res, 500, { error: err?.message || 'Internal local server error' });
         }
       });
     },

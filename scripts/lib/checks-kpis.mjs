@@ -18,7 +18,7 @@ export async function runHealthChecks(checks = []) {
       const checkedAt = new Date().toISOString();
 
       if (!url) {
-        return { name, url: '', ok: false, statusCode: null, latencyMs: null, error: 'URL ausente', checkedAt };
+        return { name, url: '', ok: false, statusCode: null, latencyMs: null, error: 'Missing URL', checkedAt };
       }
 
       const start = performance.now();
@@ -40,7 +40,7 @@ export async function runHealthChecks(checks = []) {
           ok,
           statusCode: res.status,
           latencyMs,
-          error: ok ? null : `HTTP ${res.status}${expectedStatus !== null ? ` (esperado ${expectedStatus})` : ''}`,
+          error: ok ? null : `HTTP ${res.status}${expectedStatus !== null ? ` (expected ${expectedStatus})` : ''}`,
           checkedAt,
         };
       } catch (err) {
@@ -52,7 +52,7 @@ export async function runHealthChecks(checks = []) {
           ok: false,
           statusCode: null,
           latencyMs,
-          error: isTimeout ? `Timeout (${timeoutMs}ms)` : err?.message || 'Erro de conexão',
+          error: isTimeout ? `Timeout (${timeoutMs}ms)` : err?.message || 'Connection error',
           checkedAt,
         };
       } finally {
@@ -68,10 +68,10 @@ function evaluateThreshold(value, kpi) {
   const num = Number(value);
   if (Number.isNaN(num)) return { status: 'ok', breach: null };
   if (kpi.min !== undefined && num < Number(kpi.min)) {
-    return { status: kpi.severity || 'warning', breach: `abaixo do mínimo (${kpi.min})` };
+    return { status: kpi.severity || 'warning', breach: `below minimum (${kpi.min})` };
   }
   if (kpi.max !== undefined && num > Number(kpi.max)) {
-    return { status: kpi.severity || 'warning', breach: `acima do máximo (${kpi.max})` };
+    return { status: kpi.severity || 'warning', breach: `above maximum (${kpi.max})` };
   }
   return { status: 'ok', breach: null };
 }
@@ -127,13 +127,13 @@ export async function collectKpis(kpis = [], context = {}) {
           unit,
           status,
           breach,
-          error: !github?.available && metric !== 'daysSincePush' ? 'GitHub indisponível' : null,
+          error: !github?.available && metric !== 'daysSincePush' ? 'GitHub unavailable' : null,
         };
       }
 
       if (type === 'http_json') {
         if (!kpi.url) {
-          return { label, type, value: null, formatted: '—', unit, status: 'error', breach: null, error: 'URL ausente' };
+          return { label, type, value: null, formatted: '—', unit, status: 'error', breach: null, error: 'Missing URL' };
         }
         const timeoutMs = Number(kpi.timeoutMs) || 8000;
         const headers = { 'User-Agent': 'projeto-monitor/1.0', Accept: 'application/json' };
@@ -170,7 +170,7 @@ export async function collectKpis(kpis = [], context = {}) {
               unit,
               status: 'error',
               breach: null,
-              error: `Caminho '${kpi.jsonPath}' não encontrado`,
+              error: `Path '${kpi.jsonPath}' not found`,
             };
           }
           const { status, breach } = evaluateThreshold(val, kpi);
@@ -193,14 +193,14 @@ export async function collectKpis(kpis = [], context = {}) {
             unit,
             status: 'error',
             breach: null,
-            error: err?.name === 'AbortError' ? 'Timeout' : err?.message || 'Erro ao buscar KPI',
+            error: err?.name === 'AbortError' ? 'Timeout' : err?.message || 'Error fetching KPI',
           };
         } finally {
           clearTimeout(timer);
         }
       }
 
-      return { label, type, value: null, formatted: '—', unit, status: 'error', breach: null, error: `Tipo desconhecido: ${type}` };
+      return { label, type, value: null, formatted: '—', unit, status: 'error', breach: null, error: `Unknown type: ${type}` };
     })
   );
 

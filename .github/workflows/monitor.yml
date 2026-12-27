@@ -1,4 +1,4 @@
-name: Atualizar Dashboard de Monitoramento
+name: Update Monitoring Dashboard
 
 on:
   schedule:
@@ -34,10 +34,10 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Instalar dependencias
+      - name: Install dependencies
         run: npm ci
 
-      - name: Coletar metricas, healthchecks e alertas (CI)
+      - name: Collect metrics, healthchecks, and alerts (CI)
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -46,10 +46,10 @@ jobs:
           GENERIC_WEBHOOK_URL: ${{ secrets.GENERIC_WEBHOOK_URL }}
         run: npm run collect:ci
 
-      - name: Build do dashboard
+      - name: Build dashboard
         run: npm run build
 
-      - name: Upload artifact GitHub Pages
+      - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist

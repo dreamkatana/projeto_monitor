@@ -3,25 +3,25 @@ import { Activity, AlertTriangle, FolderKanban, Globe, Rocket } from 'lucide-rea
 export default function SummaryBar({ summary }) {
   const cards = [
     {
-      label: 'Total de Projetos',
+      label: 'Total Projects',
       value: summary.totalProjects,
-      sub: `${summary.pausado} pausado(s) · ${summary.arquivado} arquivado(s)`,
+      sub: `${summary.pausado} paused · ${summary.arquivado} archived`,
       icon: FolderKanban,
       accent: 'text-slate-200',
       iconBg: 'bg-slate-800 text-slate-300',
     },
     {
-      label: 'Em Andamento',
+      label: 'In Progress',
       value: summary.emAndamento,
-      sub: 'Foco ativo de dev',
+      sub: 'Active dev focus',
       icon: Activity,
       accent: 'text-indigo-300',
       iconBg: 'bg-indigo-500/15 text-indigo-300',
     },
     {
-      label: 'Em Produção',
+      label: 'In Production',
       value: summary.producao,
-      sub: 'Publicados no ar',
+      sub: 'Live on the web',
       icon: Rocket,
       accent: 'text-emerald-300',
       iconBg: 'bg-emerald-500/15 text-emerald-300',
@@ -29,7 +29,7 @@ export default function SummaryBar({ summary }) {
     {
       label: 'Healthchecks',
       value: summary.totalChecks > 0 ? `${summary.onlineChecks}/${summary.totalChecks}` : '—',
-      sub: summary.totalChecks > 0 ? 'URLs online agora' : 'Nenhum check ativo',
+      sub: summary.totalChecks > 0 ? 'URLs online now' : 'No active checks',
       icon: Globe,
       accent:
         summary.totalChecks > 0 && summary.onlineChecks < summary.totalChecks
@@ -38,12 +38,12 @@ export default function SummaryBar({ summary }) {
       iconBg: 'bg-sky-500/15 text-sky-300',
     },
     {
-      label: 'Alertas Ativos',
+      label: 'Active Alerts',
       value: summary.activeAlerts,
       sub:
         summary.activeAlerts > 0
-          ? `${summary.criticalAlerts} crítico(s) · ${summary.warningAlerts} aviso(s)`
-          : 'Tudo tranquilo',
+          ? `${summary.criticalAlerts} critical · ${summary.warningAlerts} warning`
+          : 'All clear',
       icon: AlertTriangle,
       accent:
         summary.criticalAlerts > 0

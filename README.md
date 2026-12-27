@@ -1,29 +1,29 @@
-# Projeto Monitor
+# Project Monitor
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-222222?logo=github)](./.github/workflows/monitor.yml)
 
-Um **Command Center leve, open-source e configurável via YAML** para acompanhar todos os seus projetos em um único painel — com **modo local interativo** (escaneando seus repositórios Git) e **modo produção 100% gratuito** via **GitHub Actions + GitHub Pages**.
+A **lightweight, open-source, YAML-driven Command Center** to track all your side projects in one place — with an **interactive local mode** (scanning your local Git repositories) and a **100% free production mode** powered by **GitHub Actions + GitHub Pages**.
 
-> Feito para devs solo e indie hackers que têm vários repositórios espalhados e querem visibilidade de status, próximos passos, URLs no ar, bancos de dados, KPIs e alertas — **sem manter infraestrutura pesada**.
-
----
-
-## Principais Recursos
-
-- **Foco no que importa:** abre por padrão nos projetos **Ativos** (`Em andamento` + `Produção`), com filtros por status, categoria, busca e alternância entre **Cards enxutos** e **Modo Lista/Tabela**.
-- **Dual-Mode Automático (`local` vs `ci`):**
-  - **Local:** lê seus repositórios na pasta pai (branch, último commit, arquivos pendentes, stack), descobre pastas novas fora do YAML e permite marcar próximos passos ou mudar status direto na UI.
-  - **Produção (GitHub Actions):** consulta a API do GitHub (estrelas, issues, último commit, status do Actions e `monitor.yaml` remoto), roda healthchecks HTTP e publica o painel estático no **GitHub Pages** a cada 6 horas.
-- **Fonte da verdade em YAML:** configure tudo em [`projects.yaml`](./projects.yaml) e/ou coloque um [`monitor.yaml`](./monitor.example.yaml) na raiz de qualquer projeto para mesclar automaticamente.
-- **KPIs Plugáveis:** suporte nativo a `http_json` (com `jsonPath`, autenticação por variável de ambiente e alertas `min`/`max`), `github_stats` e `static`.
-- **Alertas sem Spam:** detecta URLs offline, latência alta, CI falhando e projetos ativos parados; envia notificações apenas para **novos alertas ou resolvidos** via **Discord**, **Telegram** ou **Webhook genérico**.
+> Built for solo developers and indie hackers who have multiple repositories scattered around and want visibility into status, next steps, live URLs, databases, KPIs, and alerts — **without maintaining heavy infrastructure**.
 
 ---
 
-## Quickstart (2 minutos)
+## Key Features
+
+- **Focus on what matters by default:** opens on **Active** projects (`In Progress` + `Production`), with filters by status, category, search, and a toggle between **compact Cards** and **List/Table view**.
+- **Automatic Dual-Mode (`local` vs `ci`):**
+  - **Local:** scans your repositories in the parent folder (branch, last commit, dirty files, stack), discovers unconfigured folders, and lets you toggle next steps or change status directly in the UI.
+  - **Production (GitHub Actions):** queries the GitHub API (stars, issues, last commit, Actions status, and remote `monitor.yaml`), runs HTTP healthchecks, and deploys the static dashboard to **GitHub Pages** every 6 hours.
+- **YAML as the single source of truth:** configure everything in [`projects.yaml`](./projects.yaml) and/or drop a [`monitor.yaml`](./monitor.example.yaml) in any project root to merge automatically.
+- **Pluggable KPIs:** built-in support for `http_json` (with `jsonPath`, env-based auth, and `min`/`max` thresholds), `github_stats`, and `static`.
+- **Spam-free Alerts:** detects offline URLs, high latency, failing CI, and stale active projects; sends notifications only for **new or resolved alerts** via **Discord**, **Telegram**, or a **generic webhook**.
+
+---
+
+## Quickstart (2 minutes)
 
 ```bash
 git clone https://github.com/dreamkatana/projeto_monitor.git
@@ -32,71 +32,71 @@ npm install
 npm run dev
 ```
 
-O comando `npm run dev` executa a coleta inicial (`node scripts/collect.mjs`) e sobe o dashboard em `http://localhost:5173`.
+`npm run dev` runs the initial collection (`node scripts/collect.mjs`) and starts the dashboard at `http://localhost:5173`.
 
-### Outros comandos
+### Other commands
 
 ```bash
-npm run collect      # Atualiza public/data/snapshot.json localmente
-npm run collect:ci   # Simula a coleta em modo produção/CI
-npm run build        # Gera o build estático em dist/
+npm run collect      # Refresh public/data/snapshot.json locally
+npm run collect:ci   # Simulate production/CI collection
+npm run build        # Build static bundle into dist/
 ```
 
 ---
 
-## Configuração (`projects.yaml` e `monitor.yaml`)
+## Configuration (`projects.yaml` & `monitor.yaml`)
 
-Edite [`projects.yaml`](./projects.yaml) ou copie [`monitor.example.yaml`](./monitor.example.yaml) como `monitor.yaml` na raiz de qualquer repositório:
+Edit [`projects.yaml`](./projects.yaml) or copy [`monitor.example.yaml`](./monitor.example.yaml) as `monitor.yaml` to the root of any repository:
 
 ```yaml
-name: Meu Projeto
+name: My Project
 status: em_andamento   # em_andamento | producao | pausado | ideia | arquivado
 priority: alta         # alta | media | baixa
 category: produto      # produto | automacao | estudo | pessoal | infra | outro
 
 links:
-  app: https://meuapp.com
+  app: https://myapp.com
   database: https://console.neon.tech/...
-  docs: https://meuapp.com/docs
+  docs: https://myapp.com/docs
   analytics: https://cloud.umami.is/...
 
 checks:
   - name: API Health
-    url: https://meuapp.com/health
+    url: https://myapp.com/health
     expectedStatus: 200
 
 kpis:
-  - label: Usuários Ativos
+  - label: Active Users
     type: http_json
-    url: https://meuapp.com/api/metrics
+    url: https://myapp.com/api/metrics
     jsonPath: data.activeUsers
-    authEnv: MEU_APP_METRICS_TOKEN
+    authEnv: MY_APP_METRICS_TOKEN
     min: 1
 
 nextSteps:
-  - text: Configurar domínio customizado
+  - text: Configure custom domain
     done: false
 ```
 
 ---
 
-## Deploy Gratuito em Produção (GitHub Actions + Pages)
+## Free Production Deploy (GitHub Actions + Pages)
 
-1. Faça fork ou suba este repositório no GitHub.
-2. Vá em **Settings → Pages → Source** e selecione **GitHub Actions**.
-3. *(Opcional)* Em **Settings → Secrets and variables → Actions**, adicione apenas os secrets que desejar usar:
-   - `DISCORD_WEBHOOK_URL` — alertas no Discord
-   - `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` — alertas no Telegram
-   - `GENERIC_WEBHOOK_URL` — alertas em webhook customizado
-   - `GH_PAT` — token opcional para ler repositórios privados
-   - Tokens referenciados via `authEnv` nos seus KPIs `http_json`
+1. Fork or push this repository to GitHub.
+2. Go to **Settings → Pages → Source** and select **GitHub Actions**.
+3. *(Optional)* Under **Settings → Secrets and variables → Actions**, add only the secrets you want to use:
+   - `DISCORD_WEBHOOK_URL` — Discord alerts
+   - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` — Telegram alerts
+   - `GENERIC_WEBHOOK_URL` — custom webhook alerts
+   - `GH_PAT` — optional token to read private repositories
+   - Any tokens referenced via `authEnv` in your `http_json` KPIs
 
-> **Segurança:** nunca commite arquivos `.env` ou tokens no repositório. Todas as credenciais são lidas exclusivamente de variáveis de ambiente / GitHub Secrets.
+> **Security:** never commit `.env` files or tokens to the repository. All credentials are read exclusively from environment variables / GitHub Secrets.
 
 ---
 
-## Contribuições
+## Contributing
 
-Pull requests são bem-vindos! Sinta-se à vontade para abrir issues com sugestões de novos tipos de KPIs, integrações ou melhorias na interface.
+Pull requests are welcome! Feel free to open issues with ideas for new KPI types, integrations, or UI improvements.
 
-Licença: [MIT](./LICENSE).
+License: [MIT](./LICENSE).

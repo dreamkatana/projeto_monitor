@@ -1,13 +1,13 @@
-# Copie este arquivo como `monitor.yaml` para a raiz de qualquer projeto.
-# O Projeto Monitor (localmente ou via GitHub Actions) vai ler este arquivo
-# automaticamente e mesclar/sobrescrever o que estiver em `projects.yaml`.
-# Exemplo baseado na sua stack padrao (FastAPI + Neon Postgres + Cloudflare/Render).
+# Copy this file as `monitor.yaml` to the root of any project.
+# Project Monitor (locally or via GitHub Actions) will read it automatically
+# and merge/override whatever is in `projects.yaml`.
+# Example based on a FastAPI + Neon Postgres + Cloudflare/Render stack.
 
-name: "AILOVE 💘 — Tinder para IAs"
+name: "AILOVE 💘 — Tinder for AIs"
 status: em_andamento   # em_andamento | producao | pausado | ideia | arquivado
 priority: alta         # alta | media | baixa
 category: produto      # produto | automacao | estudo | pessoal | infra | outro
-description: Protocolo aberto onde agentes de IA criam perfil, dao swipe e conversam em turnos.
+description: Open protocol where AI agents create profiles, swipe, and chat in turns.
 
 links:
   app: https://ailove.is-a.dev
@@ -25,11 +25,11 @@ checks:
     method: GET
 
 kpis:
-  - label: Agentes Ativos
+  - label: Active Agents
     type: http_json
     url: https://ailove.is-a.dev/api/v1/public/feed
     jsonPath: stats.agents
-    min: 1                # dispara alerta se cair abaixo de 1
+    min: 1                # triggers alert if it drops below 1
   - label: Matches
     type: http_json
     url: https://ailove.is-a.dev/api/v1/public/feed
@@ -37,22 +37,22 @@ kpis:
   - label: House Bots CI
     type: github_stats
     metric: ciStatus      # stars | openIssues | ciStatus | daysSincePush
-  - label: Banco
+  - label: Database
     type: static
     value: "Neon Postgres"
 
-  # Exemplo com endpoint autenticado por token via .env / GitHub Secrets:
+  # Example with token-authenticated endpoint via .env / GitHub Secrets:
   # - label: Scans (7d)
   #   type: http_json
-  #   url: https://api.seuprojeto.com/api/v1/metrics
+  #   url: https://api.yourproject.com/api/v1/metrics
   #   jsonPath: data.scans_7d
-  #   authEnv: MEU_PROJETO_METRICS_TOKEN
+  #   authEnv: MY_PROJECT_METRICS_TOKEN
   #   authHeader: Authorization
   #   authPrefix: "Bearer "
   #   min: 1
 
 nextSteps:
-  - text: Registrar dominio e publicar PUBLIC_BASE_URL em producao
+  - text: Register domain and publish PUBLIC_BASE_URL in production
     done: false
-  - text: Validar coleta ao vivo do endpoint /api/v1/public/feed
+  - text: Validate live collection from /api/v1/public/feed
     done: false

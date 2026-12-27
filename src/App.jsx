@@ -16,8 +16,8 @@ import DiscoveredSection from './components/DiscoveredSection.jsx';
 import { PRIORITY_META, STATUS_META, formatDateTime } from './utils/format.js';
 
 const STATUS_FILTERS = [
-  { key: 'ativos', label: 'Ativos' },
-  { key: 'todos', label: 'Todos' },
+  { key: 'ativos', label: 'Active' },
+  { key: 'todos', label: 'All' },
   { key: 'em_andamento', label: STATUS_META.em_andamento.label },
   { key: 'producao', label: STATUS_META.producao.label },
   { key: 'pausado', label: STATUS_META.pausado.label },
@@ -55,7 +55,7 @@ export default function App() {
           fetch('/api/ping').catch(() => null),
         ]);
         if (!snapRes.ok) {
-          throw new Error('Snapshot não encontrado. Execute "npm run collect" primeiro.');
+          throw new Error('Snapshot not found. Run "npm run collect" first.');
         }
         const data = await snapRes.json();
         if (!active) return;
@@ -65,7 +65,7 @@ export default function App() {
           setIsLocalMode(Boolean(ping?.ok));
         }
       } catch (err) {
-        if (active) setError(err?.message || 'Erro ao carregar dados');
+        if (active) setError(err?.message || 'Failed to load data');
       } finally {
         if (active) setLoading(false);
       }
@@ -81,12 +81,12 @@ export default function App() {
     setSyncing(true);
     try {
       const res = await fetch('/api/collect', { method: 'POST' });
-      if (!res.ok) throw new Error('Falha ao sincronizar');
+      if (!res.ok) throw new Error('Sync failed');
       const data = await res.json();
       setSnapshot(data);
-      showToast('Projetos sincronizados com sucesso!');
+      showToast('Projects synced successfully!');
     } catch (err) {
-      showToast(err?.message || 'Erro ao sincronizar');
+      showToast(err?.message || 'Sync error');
     } finally {
       setSyncing(false);
     }
@@ -100,11 +100,11 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ projectId, index }),
       });
-      if (!res.ok) throw new Error('Falha ao atualizar passo');
+      if (!res.ok) throw new Error('Failed to update step');
       const data = await res.json();
       setSnapshot(data);
     } catch (err) {
-      showToast(err?.message || 'Erro ao atualizar passo');
+      showToast(err?.message || 'Error updating step');
     }
   };
 
@@ -116,12 +116,12 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ projectId, status }),
       });
-      if (!res.ok) throw new Error('Falha ao alterar status');
+      if (!res.ok) throw new Error('Failed to update status');
       const data = await res.json();
       setSnapshot(data);
-      showToast(`Status alterado para ${STATUS_META[status]?.label || status}.`);
+      showToast(`Status changed to ${STATUS_META[status]?.label || status}.`);
     } catch (err) {
-      showToast(err?.message || 'Erro ao alterar status');
+      showToast(err?.message || 'Error changing status');
     }
   };
 
@@ -137,12 +137,12 @@ export default function App() {
           stack: item.stack,
         }),
       });
-      if (!res.ok) throw new Error('Falha ao adicionar projeto');
+      if (!res.ok) throw new Error('Failed to add project');
       const data = await res.json();
       setSnapshot(data);
-      showToast(`${item.folderName} adicionado ao projects.yaml!`);
+      showToast(`${item.folderName} added to projects.yaml!`);
     } catch (err) {
-      showToast(err?.message || 'Erro ao adicionar projeto');
+      showToast(err?.message || 'Error adding project');
     }
   };
 
@@ -211,7 +211,7 @@ export default function App() {
       <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-400">
         <div className="flex items-center gap-2 text-sm">
           <RefreshCw className="h-4 w-4 animate-spin text-indigo-400" />
-          Carregando painel de projetos...
+          Loading project dashboard...
         </div>
       </div>
     );
@@ -222,7 +222,7 @@ export default function App() {
       <div className="flex min-h-screen items-center justify-center bg-slate-950 p-6">
         <div className="max-w-md rounded-2xl border border-rose-500/30 bg-slate-900 p-6 text-center">
           <AlertTriangle className="mx-auto h-8 w-8 text-rose-400" />
-          <h1 className="mt-3 text-lg font-semibold text-white">Falha ao carregar snapshot</h1>
+          <h1 className="mt-3 text-lg font-semibold text-white">Failed to load snapshot</h1>
           <p className="mt-2 text-sm text-slate-400">{error}</p>
         </div>
       </div>
@@ -241,7 +241,7 @@ export default function App() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-bold tracking-tight text-white">
-                  Projeto Monitor
+                  Project Monitor
                 </h1>
                 <span
                   className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
@@ -250,11 +250,11 @@ export default function App() {
                       : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
                   }`}
                 >
-                  {isLocalMode ? 'Local · Interativo' : 'Produção · Estático'}
+                  {isLocalMode ? 'Local · Interactive' : 'Production · Static'}
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-400">
-                Atualizado em {formatDateTime(snapshot.generatedAt)} · modo de coleta:{' '}
+                Updated {formatDateTime(snapshot.generatedAt)} · collector mode:{' '}
                 <span className="font-mono text-slate-300">{snapshot.mode}</span>
               </p>
             </div>
@@ -269,7 +269,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-500 disabled:opacity-60"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} />
-                {syncing ? 'Sincronizando...' : 'Sincronizar agora'}
+                {syncing ? 'Syncing...' : 'Sync now'}
               </button>
             )}
           </div>
@@ -293,7 +293,7 @@ export default function App() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar projeto, stack, commit..."
+                placeholder="Search project, stack, commit..."
                 className="w-full rounded-xl border border-slate-800 bg-slate-950/70 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 outline-none transition focus:border-indigo-500/60"
               />
             </div>
@@ -304,7 +304,7 @@ export default function App() {
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500/60"
               >
-                <option value="todas">Todas categorias</option>
+                <option value="todas">All categories</option>
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
                     {cat}
@@ -317,9 +317,9 @@ export default function App() {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500/60"
               >
-                <option value="priority">Ordenar: Prioridade</option>
-                <option value="recent">Ordenar: Mais recente</option>
-                <option value="name">Ordenar: Nome</option>
+                <option value="priority">Sort: Priority</option>
+                <option value="recent">Sort: Most recent</option>
+                <option value="name">Sort: Name</option>
               </select>
 
               <button
@@ -332,14 +332,14 @@ export default function App() {
                 }`}
               >
                 <AlertTriangle className="h-3.5 w-3.5" />
-                Só com alertas
+                Alerts only
               </button>
 
               <div className="inline-flex rounded-xl border border-slate-800 bg-slate-950/70 p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('cards')}
-                  title="Visualização em Cards"
+                  title="Card view"
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                     viewMode === 'cards'
                       ? 'bg-indigo-600 text-white'
@@ -352,7 +352,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setViewMode('table')}
-                  title="Visualização em Lista"
+                  title="List view"
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                     viewMode === 'table'
                       ? 'bg-indigo-600 text-white'
@@ -360,7 +360,7 @@ export default function App() {
                   }`}
                 >
                   <List className="h-3.5 w-3.5" />
-                  Lista
+                  List
                 </button>
               </div>
             </div>
@@ -390,7 +390,7 @@ export default function App() {
         {/* Grid ou Lista de projetos */}
         {filteredProjects.length === 0 ? (
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
-            Nenhum projeto encontrado com os filtros atuais.
+            No projects found matching the current filters.
           </div>
         ) : viewMode === 'table' ? (
           <ProjectTable

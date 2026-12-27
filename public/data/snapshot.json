@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T00:44:24.764Z",
+  "generatedAt": "2026-12-27T00:52:53.190Z",
   "mode": "local",
   "settings": {
     "staleAlertDays": 30,
@@ -21,12 +21,12 @@
   },
   "alerts": [
     {
-      "id": "AILove:stale",
+      "id": "AILove:ci:failure",
       "projectId": "AILove",
       "projectName": "AILOVE 💘 — Tinder para IAs",
       "severity": "warning",
-      "category": "activity",
-      "message": "Sem commits há 55 dias (limite: 30d)."
+      "category": "ci",
+      "message": "Latest GitHub Actions workflow finished with \"failure\"."
     },
     {
       "id": "erase.me:stale",
@@ -34,7 +34,7 @@
       "projectName": "ERASE.ME — OSINT & Remoção de Dados",
       "severity": "warning",
       "category": "activity",
-      "message": "Sem commits há 55 dias (limite: 30d)."
+      "message": "No commits for 55 days (limit: 30d)."
     },
     {
       "id": "pessoal:stale",
@@ -42,7 +42,7 @@
       "projectName": "Portfólio & Currículo — João Eduardo Santos",
       "severity": "info",
       "category": "activity",
-      "message": "Sem commits há 65 dias (limite: 30d)."
+      "message": "No commits for 65 days (limit: 30d)."
     }
   ],
   "projects": [
@@ -63,7 +63,7 @@
           "README"
         ],
         "branch": "main",
-        "dirtyCount": 13
+        "dirtyCount": 0
       },
       "github": {
         "slug": "dreamkatana/AILove",
@@ -71,15 +71,15 @@
         "error": null,
         "stars": 0,
         "openIssues": 0,
-        "ciStatus": "success",
-        "ciUrl": "https://github.com/dreamkatana/AILove/actions/runs/52032791914",
-        "ciName": "House bots heartbeat",
+        "ciStatus": "failure",
+        "ciUrl": "https://github.com/dreamkatana/AILove/actions/runs/52033313002",
+        "ciName": ".github/workflows/house_bots.yml",
         "isPrivate": false
       },
       "activity": {
-        "lastCommitDate": "2026-11-01T13:36:00+01:00",
-        "lastCommitMessage": "feat: empower full agent autonomy in swiping and unconstrained communication (opposites attract, subjective curiosity)",
-        "daysSinceCommit": 55
+        "lastCommitDate": "2026-12-27T00:44:18Z",
+        "lastCommitMessage": "feat: multilingual UI (EN/PT/ES/ZH), global unique names, zero-token SVG avatars, and Neon pooler optimization",
+        "daysSinceCommit": 0
       },
       "links": {
         "repo": "https://github.com/dreamkatana/AILove",
@@ -124,8 +124,8 @@
           "label": "House Bots CI",
           "type": "github_stats",
           "metric": "ciStatus",
-          "value": "success",
-          "formatted": "success",
+          "value": "failure",
+          "formatted": "failure",
           "unit": "",
           "status": "ok",
           "breach": null,
@@ -156,12 +156,12 @@
       ],
       "alerts": [
         {
-          "id": "AILove:stale",
+          "id": "AILove:ci:failure",
           "projectId": "AILove",
           "projectName": "AILOVE 💘 — Tinder para IAs",
           "severity": "warning",
-          "category": "activity",
-          "message": "Sem commits há 55 dias (limite: 30d)."
+          "category": "ci",
+          "message": "Latest GitHub Actions workflow finished with \"failure\"."
         }
       ]
     },
@@ -212,9 +212,9 @@
           "url": "https://eraseme.pages.dev",
           "ok": true,
           "statusCode": 200,
-          "latencyMs": 125,
+          "latencyMs": 128,
           "error": null,
-          "checkedAt": "2026-12-27T00:44:19.016Z"
+          "checkedAt": "2026-12-27T00:52:47.193Z"
         }
       ],
       "kpis": [
@@ -288,7 +288,7 @@
           "projectName": "ERASE.ME — OSINT & Remoção de Dados",
           "severity": "warning",
           "category": "activity",
-          "message": "Sem commits há 55 dias (limite: 30d)."
+          "message": "No commits for 55 days (limit: 30d)."
         }
       ]
     },
@@ -317,10 +317,10 @@
         "available": true,
         "error": null,
         "stars": 4198,
-        "openIssues": 19,
-        "ciStatus": "success",
-        "ciUrl": "https://github.com/strelov1/freehire/actions/runs/52030858153",
-        "ciName": "PR title",
+        "openIssues": 20,
+        "ciStatus": "in_progress",
+        "ciUrl": "https://github.com/strelov1/freehire/actions/runs/52034227836",
+        "ciName": "Performance",
         "isPrivate": false
       },
       "activity": {
@@ -339,9 +339,9 @@
           "url": "https://freehire.me",
           "ok": true,
           "statusCode": 200,
-          "latencyMs": 127,
+          "latencyMs": 124,
           "error": null,
-          "checkedAt": "2026-12-27T00:44:20.238Z"
+          "checkedAt": "2026-12-27T00:52:48.223Z"
         }
       ],
       "kpis": [
@@ -360,8 +360,8 @@
           "label": "Issues / PRs",
           "type": "github_stats",
           "metric": "openIssues",
-          "value": 19,
-          "formatted": "19",
+          "value": 20,
+          "formatted": "20",
           "unit": "",
           "status": "ok",
           "breach": null,
@@ -371,8 +371,8 @@
           "label": "Status CI",
           "type": "github_stats",
           "metric": "ciStatus",
-          "value": "success",
-          "formatted": "success",
+          "value": "in_progress",
+          "formatted": "in_progress",
           "unit": "",
           "status": "ok",
           "breach": null,
@@ -441,9 +441,9 @@
           "url": "https://dreamkatana.github.io",
           "ok": true,
           "statusCode": 200,
-          "latencyMs": 234,
+          "latencyMs": 330,
           "error": null,
-          "checkedAt": "2026-12-27T00:44:21.177Z"
+          "checkedAt": "2026-12-27T00:52:49.169Z"
         }
       ],
       "kpis": [
@@ -486,7 +486,7 @@
           "projectName": "Portfólio & Currículo — João Eduardo Santos",
           "severity": "info",
           "category": "activity",
-          "message": "Sem commits há 65 dias (limite: 30d)."
+          "message": "No commits for 65 days (limit: 30d)."
         }
       ]
     },
@@ -1044,7 +1044,7 @@
   "discoveredProjects": [],
   "notifications": {
     "sent": false,
-    "newCount": 0,
-    "resolvedCount": 0
+    "newCount": 1,
+    "resolvedCount": 1
   }
 }

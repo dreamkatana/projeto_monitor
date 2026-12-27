@@ -13,13 +13,13 @@ export default function ProjectTable({ projects, onOpen }) {
       <table className="w-full border-collapse text-left text-xs">
         <thead>
           <tr className="border-b border-slate-800/80 bg-slate-950/50 text-[11px] font-medium uppercase tracking-wider text-slate-400">
-            <th className="px-4 py-3">Projeto</th>
+            <th className="px-4 py-3">Project</th>
             <th className="px-4 py-3">Status</th>
-            <th className="px-4 py-3">Saúde</th>
-            <th className="px-4 py-3">Próximo passo</th>
-            <th className="px-4 py-3">Atividade</th>
+            <th className="px-4 py-3">Health</th>
+            <th className="px-4 py-3">Next step</th>
+            <th className="px-4 py-3">Activity</th>
             <th className="px-4 py-3">Links</th>
-            <th className="px-4 py-3 text-right">Ações</th>
+            <th className="px-4 py-3 text-right">Actions</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-800/60">
@@ -75,7 +75,7 @@ export default function ProjectTable({ projects, onOpen }) {
                     {project.alerts?.length > 0 && (
                       <span
                         className="inline-flex items-center gap-0.5 text-amber-300"
-                        title={`${project.alerts.length} alerta(s)`}
+                        title={`${project.alerts.length} alert(s)`}
                       >
                         <AlertTriangle className="h-3.5 w-3.5" />
                         {project.alerts.length}
@@ -89,7 +89,7 @@ export default function ProjectTable({ projects, onOpen }) {
                       {nextPending.text}
                     </span>
                   ) : steps.length > 0 ? (
-                    <span className="text-emerald-400">Concluído ({doneCount}/{steps.length})</span>
+                    <span className="text-emerald-400">Done ({doneCount}/{steps.length})</span>
                   ) : (
                     <span className="text-slate-600">—</span>
                   )}
@@ -119,7 +119,7 @@ export default function ProjectTable({ projects, onOpen }) {
                     onClick={() => onOpen(project.id)}
                     className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-indigo-300 hover:bg-indigo-500/10"
                   >
-                    Detalhes
+                    Details
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </td>

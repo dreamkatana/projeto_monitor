@@ -47,8 +47,8 @@ export function normalizeNextSteps(steps) {
 }
 
 /**
- * Mescla configuracao central (projects.yaml) com monitor.yaml do repositorio.
- * Campos explicitos em monitor.yaml tem prioridade.
+ * Merges central config (projects.yaml) with a repository's monitor.yaml.
+ * Explicit fields in monitor.yaml take precedence.
  */
 export function mergeProjectConfig(base, override) {
   if (!override || typeof override !== 'object') {

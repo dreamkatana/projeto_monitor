@@ -202,16 +202,16 @@ if (isDirectExecution) {
   const args = parseCliArgs(process.argv.slice(2));
   collectAll(args)
     .then((snapshot) => {
-      console.log(`[projeto-monitor] Snapshot gerado em modo "${snapshot.mode}" (${snapshot.generatedAt})`);
+      console.log(`[project-monitor] Snapshot generated in "${snapshot.mode}" mode (${snapshot.generatedAt})`);
       console.log(
-        `  Projetos: ${snapshot.summary.totalProjects} (Andamento: ${snapshot.summary.emAndamento}, Producao: ${snapshot.summary.producao}, Pausado: ${snapshot.summary.pausado})`
+        `  Projects: ${snapshot.summary.totalProjects} (In Progress: ${snapshot.summary.emAndamento}, Production: ${snapshot.summary.producao}, Paused: ${snapshot.summary.pausado})`
       );
       console.log(
-        `  Checks: ${snapshot.summary.onlineChecks}/${snapshot.summary.totalChecks} online | Alertas: ${snapshot.summary.activeAlerts} | Descobertos: ${snapshot.summary.discoveredCount}`
+        `  Checks: ${snapshot.summary.onlineChecks}/${snapshot.summary.totalChecks} online | Alerts: ${snapshot.summary.activeAlerts} | Discovered: ${snapshot.summary.discoveredCount}`
       );
       if (snapshot.notifications.sent) {
         console.log(
-          `  Notificacoes enviadas: +${snapshot.notifications.newCount} novo(s), ${snapshot.notifications.resolvedCount} resolvido(s)`
+          `  Notifications sent: +${snapshot.notifications.newCount} new, ${snapshot.notifications.resolvedCount} resolved`
         );
       }
       console.log('');
@@ -219,13 +219,13 @@ if (isDirectExecution) {
         const days = p.activity.daysSinceCommit !== null ? `${p.activity.daysSinceCommit}d` : '—';
         const checks = p.checks.length
           ? `${p.checks.filter((c) => c.ok).length}/${p.checks.length} OK`
-          : 'sem check';
-        const alertTag = p.alerts.length ? ` | ${p.alerts.length} alerta(s)` : '';
+          : 'no check';
+        const alertTag = p.alerts.length ? ` | ${p.alerts.length} alert(s)` : '';
         console.log(`  - ${p.name.padEnd(28)} [${p.status.padEnd(12)}] ${days.padStart(4)} | ${checks}${alertTag}`);
       }
     })
     .catch((err) => {
-      console.error('[projeto-monitor] Erro fatal na coleta:', err);
+      console.error('[project-monitor] Fatal collection error:', err);
       process.exit(1);
     });
 }
